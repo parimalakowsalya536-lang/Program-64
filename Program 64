@@ -1,0 +1,22 @@
+class Solution:
+    # Function to return a list containing the DFS traversal of the graph.
+    def dfs(self, adj):
+        # V is the number of vertices
+        V = len(adj)
+        visited = [False] * V
+        result = []
+        
+        # Internal helper to perform recursion
+        def traverse(u):
+            visited[u] = True
+            result.append(u)
+            
+            # Explore neighbors in the order they appear in the adjacency list
+            for neighbor in adj[u]:
+                if not visited[neighbor]:
+                    traverse(neighbor)
+        
+        # Start the Depth First Search from vertex 0
+        traverse(0)
+        
+        return result
